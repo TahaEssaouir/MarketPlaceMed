@@ -1,9 +1,6 @@
 package net.springboot.marketplacemed.dao.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
@@ -18,4 +15,8 @@ public class Produit {
     private float prix;
     private String quantite;
     private String image;
+
+    @ManyToOne
+    @JoinColumn(name = "utilisateur_id")  // Référence l'id de l'utilisateur
+    private Utilisateur utilisateur;  // Un produit appartient à un utilisateur
 }

@@ -5,13 +5,16 @@ import net.springboot.marketplacemed.config.JwtProvider;
 import net.springboot.marketplacemed.dao.entities.Utilisateur;
 import net.springboot.marketplacemed.dao.repository.UtilisateurRepository;
 import net.springboot.marketplacemed.service.utilisateur.CustomeUserDetailsImpl;
+import net.springboot.marketplacemed.siging.request.LoginRequest;
 import net.springboot.marketplacemed.siging.response.AuthResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -57,9 +60,39 @@ public class AuthController {
 
         String jwt = JwtProvider.generateToken(auth);
         AuthResponse resp = new AuthResponse();
-        resp.setMessage("Signup successful");
         resp.setJwt(jwt);
+        resp.setMessage("signup successful");
         return new ResponseEntity<>(resp, HttpStatus.CREATED);
     }
+
+
+    @PostMapping("/siging")
+    public ResponseEntity<AuthResponse> siging(@RequestBody LoginRequest loginRequest ) {
+
+        String username = loginRequest.getEmail();
+        String password = loginRequest.getPassword();
+
+        Authentication auth = authenticate(username,password);
+        SecurityContextHolder.getContext().setAuthentication(auth);
+
+        String jwt = JwtProvider.generateToken(auth);
+        AuthResponse resp = new AuthResponse();
+        resp.setJwt(jwt);
+        resp.setMessage("signup successful");
+        return new ResponseEntity<>(resp, HttpStatus.CREATED);
+    }
+
+    private Authentication authenticate(String username, String password) {
+
+        UserDetails userDetails= customeUserDetails.loadUserByUsername(username);
+        if (userDetails==null){
+            throw new BadCredentialsException("Username not found");
+        }
+        if(!passwordEncoder.matches(password,userDetails.getPassword())){
+            throw new BadCredentialsException("Wrong password");
+        }
+        return new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
+    }
+
 }
 

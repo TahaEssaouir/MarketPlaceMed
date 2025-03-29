@@ -5,8 +5,11 @@ import lombok.*;
 import net.springboot.marketplacemed.command.UtilisateurCommand;
 import net.springboot.marketplacemed.enums.Role;
 
+import java.util.List;
+
 @Entity
 @AllArgsConstructor @NoArgsConstructor @ToString @Getter  @Setter @Builder
+
 public class Utilisateur {
 
     @Id
@@ -19,6 +22,9 @@ public class Utilisateur {
     private String phone;
     @Enumerated(EnumType.STRING)
     private Role role;
+
+    @OneToMany(mappedBy = "utilisateur")
+    private List<Produit> produits; // Un utilisateur peut avoir plusieurs produits
 
 
     public static Utilisateur create(UtilisateurCommand utilisateurCommand) {
