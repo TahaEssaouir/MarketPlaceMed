@@ -46,6 +46,7 @@ public class AuthController {
         Utilisateur newUser = new Utilisateur();
         newUser.setEmail(utilisateurCommand.getEmail());
         newUser.setNom(utilisateurCommand.getNom());
+        newUser.setPrenom(utilisateurCommand.getPrenom());
         newUser.setPhone(utilisateurCommand.getPhone());
         newUser.setPassword(passwordEncoder.encode(utilisateurCommand.getPassword()));
         newUser.setRole(utilisateurCommand.getRole());
