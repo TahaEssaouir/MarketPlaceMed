@@ -27,25 +27,6 @@ public class UtilisateurCommand implements Validatable {
     }
 
 
-//    public String getNom() {
-//        return nom;
-//    }
-//
-//    public String getEmail() {
-//        return email;
-//    }
-//
-//    public String getPassword() {
-//        return password;
-//    }
-//
-//    public String getPhone() {
-//        return phone;
-//    }
-//
-//    public Role getRole() {
-//        return role;
-//    }
 
 
 }

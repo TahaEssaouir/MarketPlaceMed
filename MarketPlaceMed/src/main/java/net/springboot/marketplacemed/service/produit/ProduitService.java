@@ -3,7 +3,6 @@ package net.springboot.marketplacemed.service.produit;
 import net.springboot.marketplacemed.constants.ProduitException;
 import net.springboot.marketplacemed.dao.entities.Produit;
 import net.springboot.marketplacemed.siging.request.CreateProduitRequest;
-import org.hibernate.query.Page;
 
 import java.util.List;
 
@@ -18,7 +17,7 @@ public interface ProduitService {
 
     public List<Produit> getAllProduits();
 
-    public List<Produit> findProduitByCategory(String category) ;
+   // public List<Produit> findProduitByCategory(String category) ;
 
 
 //    public Page<Produit> getAllProduits(String category);

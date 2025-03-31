@@ -8,8 +8,7 @@ import net.springboot.marketplacemed.enums.Role;
 import java.util.List;
 
 @Entity
-@AllArgsConstructor @NoArgsConstructor @ToString @Getter  @Setter @Builder
-
+@AllArgsConstructor @NoArgsConstructor @Getter @Setter @Builder
 public class Utilisateur {
 
     @Id
@@ -20,20 +19,23 @@ public class Utilisateur {
     private String email;
     private String password;
     private String phone;
+
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    @OneToMany(mappedBy = "utilisateur")
-    private List<Produit> produits; // Un utilisateur peut avoir plusieurs produits
+//    // Relation OneToMany avec Produit
+//    @OneToMany(mappedBy = "utilisateur", cascade = CascadeType.ALL, orphanRemoval = true)
+//    private List<Produit> produits;
 
 
     public static Utilisateur create(UtilisateurCommand utilisateurCommand) {
         Utilisateur utilisateur = new Utilisateur();
-        utilisateur.role = utilisateurCommand.getRole();
+        utilisateur.role = utilisateurCommand.getRole();  // Lier le rôle de UtilisateurCommand à Utilisateur
         utilisateur.email = utilisateurCommand.getEmail();
         utilisateur.nom = utilisateurCommand.getNom();
         utilisateur.password = utilisateurCommand.getPassword();
-        utilisateur.phone = utilisateur.getPhone();
+        utilisateur.phone = utilisateurCommand.getPhone();
+        utilisateur.prenom = utilisateurCommand.getPrenom();
         return utilisateur;
     }
 }

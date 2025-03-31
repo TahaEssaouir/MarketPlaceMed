@@ -16,6 +16,7 @@ public class Produit {
     private String quantite;
     private String image;
 
+
     @ManyToOne
     @JoinColumn(name = "utilisateur_id")  // Référence l'id de l'utilisateur
     private Utilisateur utilisateur;  // Un produit appartient à un utilisateur
