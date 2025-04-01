@@ -22,7 +22,6 @@ public class ProduitController {
     public ResponseEntity<Produit> createProduit(@RequestBody CreateProduitRequest createProduitRequest) {
         // Créer un produit et le sauvegarder
         Produit produit = produitService.createProduit(createProduitRequest);
-
         // Retourner le produit avec un statut 201 (créé)
         return ResponseEntity.status(HttpStatus.CREATED).body(produit);
     }
@@ -68,4 +67,5 @@ public class ProduitController {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
         }
     }
+
 }

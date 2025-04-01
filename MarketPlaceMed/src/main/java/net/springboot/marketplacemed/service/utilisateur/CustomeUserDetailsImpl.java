@@ -36,15 +36,17 @@ public class CustomeUserDetailsImpl implements UserDetailsService {
     }
 
 
-    // Récupérer l'utilisateur actuellement connecté
     public Utilisateur getCurrentUtilisateur() {
         // Récupérer l'objet Authentication du contexte de sécurité
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        // Si l'utilisateur est authentifié, obtenir son email
-        String username = authentication.getName(); // Ou ((User) authentication.getPrincipal()).getUsername();
+        if (authentication == null || authentication.getName() == null) {
+            throw new RuntimeException("Utilisateur non authentifié");
+        }
 
-        // Récupérer l'utilisateur depuis la base de données à l'aide de l'email
-        return utilisateurRepository.findByEmail(username);
+        // Récupérer l'utilisateur à partir de l'email (username)
+        return utilisateurRepository.findByEmail(authentication.getName()); // Assurez-vous que l'email est bien utilisé
     }
+
+
 }

@@ -3,10 +3,10 @@ package net.springboot.marketplacemed.service.produit;
 import net.springboot.marketplacemed.constants.ProduitException;
 import net.springboot.marketplacemed.dao.entities.Produit;
 import net.springboot.marketplacemed.siging.request.CreateProduitRequest;
-
 import java.util.List;
 
 public interface ProduitService {
+
     public Produit createProduit(CreateProduitRequest req);
 
     public String deleteProduit(Long id) throws ProduitException;

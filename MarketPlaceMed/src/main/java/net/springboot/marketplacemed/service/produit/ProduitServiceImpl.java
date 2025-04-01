@@ -1,7 +1,6 @@
 package net.springboot.marketplacemed.service.produit;
 
 import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 import net.springboot.marketplacemed.constants.ProduitException;
 import net.springboot.marketplacemed.dao.entities.Produit;
 import net.springboot.marketplacemed.dao.entities.Utilisateur;
@@ -15,7 +14,6 @@ import java.util.Optional;
 
 @Service
 @AllArgsConstructor
-
 public class ProduitServiceImpl implements ProduitService {
 
     private ProduitRepository produitRepository;
