@@ -1,5 +1,6 @@
 package net.springboot.marketplacemed.service.produit;
 
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import net.springboot.marketplacemed.constants.ProduitException;
 import net.springboot.marketplacemed.dao.entities.Produit;
@@ -14,10 +15,12 @@ import java.util.Optional;
 
 @Service
 @AllArgsConstructor
+@Transactional
 public class ProduitServiceImpl implements ProduitService {
 
     private ProduitRepository produitRepository;
     private CustomeUserDetailsImpl customeUserDetailsImpl;
+
 
     @Override
     public Produit createProduit(CreateProduitRequest req) {

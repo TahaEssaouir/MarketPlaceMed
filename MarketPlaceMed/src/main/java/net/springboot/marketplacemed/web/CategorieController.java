@@ -3,12 +3,9 @@ package net.springboot.marketplacemed.web;
 
 import lombok.AllArgsConstructor;
 import net.springboot.marketplacemed.constants.CategorieException;
-import net.springboot.marketplacemed.constants.CommandeException;
 import net.springboot.marketplacemed.dao.entities.Categorie;
-import net.springboot.marketplacemed.dao.entities.Commande;
 import net.springboot.marketplacemed.service.Categorie.CategorieService;
 import net.springboot.marketplacemed.siging.request.CreateCategorieRequest;
-import net.springboot.marketplacemed.siging.request.CreateCommandeRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

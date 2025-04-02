@@ -1,5 +1,7 @@
 package net.springboot.marketplacemed.service.utilisateur;
 
+import jakarta.transaction.Transactional;
+import lombok.AllArgsConstructor;
 import net.springboot.marketplacemed.dao.entities.Utilisateur;
 import net.springboot.marketplacemed.dao.repository.UtilisateurRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,14 +17,16 @@ import java.util.List;
 
 
 @Service
+@AllArgsConstructor
+@Transactional
 public class CustomeUserDetailsImpl implements UserDetailsService {
 
     @Autowired
     private UtilisateurRepository utilisateurRepository;
 
-    public CustomeUserDetailsImpl(UtilisateurRepository utilisateurRepository) {
-        this.utilisateurRepository = utilisateurRepository;
-    }
+//    public CustomeUserDetailsImpl(UtilisateurRepository utilisateurRepository) {
+//        this.utilisateurRepository = utilisateurRepository;
+//    }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {

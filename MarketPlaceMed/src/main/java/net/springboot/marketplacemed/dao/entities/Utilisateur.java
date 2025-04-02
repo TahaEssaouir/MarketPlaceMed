@@ -24,18 +24,18 @@ public class Utilisateur {
     private Role role;
 
     // Relation OneToMany avec Produit
-    @OneToMany(mappedBy = "utilisateur", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "utilisateur", cascade = CascadeType.REFRESH, orphanRemoval = true)
     private List<Produit> produits;
 
 
-//    public static Utilisateur create(UtilisateurCommand utilisateurCommand) {
-//        Utilisateur utilisateur = new Utilisateur();
-//        utilisateur.role = utilisateurCommand.getRole();  // Lier le rôle de UtilisateurCommand à Utilisateur
-//        utilisateur.email = utilisateurCommand.getEmail();
-//        utilisateur.nom = utilisateurCommand.getNom();
-//        utilisateur.password = utilisateurCommand.getPassword();
-//        utilisateur.phone = utilisateurCommand.getPhone();
-//        utilisateur.prenom = utilisateurCommand.getPrenom();
-//        return utilisateur;
-//    }
+    public static Utilisateur create(UtilisateurCommand utilisateurCommand) {
+        Utilisateur utilisateur = new Utilisateur();
+        utilisateur.role = utilisateurCommand.getRole();  // Lier le rôle de UtilisateurCommand à Utilisateur
+        utilisateur.email = utilisateurCommand.getEmail();
+        utilisateur.nom = utilisateurCommand.getNom();
+        utilisateur.password = utilisateurCommand.getPassword();
+        utilisateur.phone = utilisateurCommand.getPhone();
+        utilisateur.prenom = utilisateurCommand.getPrenom();
+        return utilisateur;
+    }
 }

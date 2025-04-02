@@ -36,7 +36,7 @@ public class ProduitController {
     }
 
     // Endpoint pour récupérer un produit par son ID
-    @GetMapping("/Get/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Produit> getProduitById(@PathVariable Long id) {
         try {
             Produit produit = produitService.findProduitById(id);
@@ -47,7 +47,7 @@ public class ProduitController {
     }
 
     // Endpoint pour mettre à jour un produit
-    @PutMapping("/updateProduit/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Produit> updateProduit(@PathVariable Long id, @RequestBody Produit produit) {
         try {
             Produit updatedProduit = produitService.updateProduit(id, produit);
@@ -58,7 +58,7 @@ public class ProduitController {
     }
 
     // Endpoint pour supprimer un produit
-    @DeleteMapping("/deleteProduit/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteProduit(@PathVariable Long id) {
         try {
             String message = produitService.deleteProduit(id);

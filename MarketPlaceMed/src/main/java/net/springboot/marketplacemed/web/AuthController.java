@@ -17,6 +17,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/auth")
@@ -92,6 +93,24 @@ public class AuthController {
             throw new BadCredentialsException("Wrong password");
         }
         return new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
+    }
+
+    // Endpoint pour obtenir les détails d'un utilisateur par ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Utilisateur> getUserById(@PathVariable Long id) {
+        Utilisateur utilisateur = utilisateurRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found with id: " + id));
+        return ResponseEntity.ok(utilisateur);
+    }
+
+    // Endpoint pour obtenir les détails d'un utilisateur par Email
+    @GetMapping("/email/{email}")
+    public ResponseEntity<Utilisateur> getUserByEmail(@PathVariable String email) {
+        Utilisateur utilisateur = utilisateurRepository.findByEmail(email);
+        if (utilisateur == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found with email: " + email);
+        }
+        return ResponseEntity.ok(utilisateur);
     }
 
 }
