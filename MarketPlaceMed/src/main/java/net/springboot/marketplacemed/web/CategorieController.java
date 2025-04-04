@@ -18,7 +18,7 @@ public class CategorieController {
 
     private final CategorieService categorieService;
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<Categorie> createCategorie(@RequestBody CreateCategorieRequest request) {
         return ResponseEntity.ok(categorieService.createCategorie(request));
     }

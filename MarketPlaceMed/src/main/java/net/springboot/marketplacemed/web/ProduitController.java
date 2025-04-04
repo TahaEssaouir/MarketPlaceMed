@@ -27,7 +27,6 @@ public class ProduitController {
     }
 
 
-
     // Endpoint pour récupérer tous les produits
     @GetMapping("/getAllProduits")
     public ResponseEntity<List<Produit>> getAllProduits() {
