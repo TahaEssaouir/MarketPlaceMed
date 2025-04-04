@@ -16,7 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 public class CategorieController {
 
-    private final CategorieService categorieService;
+    private  CategorieService categorieService;
 
     @PostMapping
     public ResponseEntity<Categorie> createCategorie(@RequestBody CreateCategorieRequest request) {
