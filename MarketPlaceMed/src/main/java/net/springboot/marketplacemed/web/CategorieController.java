@@ -23,28 +23,28 @@ public class CategorieController {
         return ResponseEntity.ok(categorieService.createCategorie(request));
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteCategorie(@PathVariable Long id) {
+    @DeleteMapping("/{nonCategorie}")
+    public ResponseEntity<String> deleteCategorie(@PathVariable String nonCategorie) {
         try {
-            return ResponseEntity.ok(categorieService.deleteCategorie(id));
+            return ResponseEntity.ok(categorieService.deleteCategorie(nonCategorie));
         } catch (CategorieException e)  {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<?> updateCategorie(@PathVariable Long id, @RequestBody Categorie categorie) {
+    @PutMapping("/{nonCategorie}")
+    public ResponseEntity<?> updateCategorie(@PathVariable String nonCategorie, @RequestBody Categorie categorie) {
         try {
-            return ResponseEntity.ok(categorieService.updateCategorie(id, categorie));
+            return ResponseEntity.ok(categorieService.updateCategorie(nonCategorie, categorie));
         } catch (CategorieException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<?> getCommandeById(@PathVariable Long id) {
+    @GetMapping("/{nonCategorie}")
+    public ResponseEntity<?> getCategorieBynonCategorie(@PathVariable String nonCategorie) {
         try {
-            return ResponseEntity.ok(categorieService.getCategorieById(id));
+            return ResponseEntity.ok(categorieService.getCategorieBynonCategorie(nonCategorie));
         } catch (CategorieException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }

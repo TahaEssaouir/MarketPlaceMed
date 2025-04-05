@@ -1,5 +1,6 @@
 package net.springboot.marketplacemed.service.Categorie;
 
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import net.springboot.marketplacemed.constants.CategorieException;
 import net.springboot.marketplacemed.dao.entities.Categorie;
@@ -25,29 +26,31 @@ public class CategorieServiceImpl implements CategorieService{
     }
 
     @Override
-    public String deleteCategorie(Long id)throws CategorieException{
-        if(!categorieRepository.existsById(id)){
-            throw new CategorieException("Categorie avec ID" + id + " n'existe pas");
+    @Transactional
+    public String deleteCategorie(String nonCategorie)throws CategorieException{
+        if(!categorieRepository.existsBynonCategorie(nonCategorie)){
+            throw new CategorieException("Categorie avec ID" + nonCategorie + " n'existe pas");
         }
-        categorieRepository.deleteById(id);
+        categorieRepository.deleteBynonCategorie(nonCategorie);
         return "Categorie supprimée avec succès";
     }
 
     @Override
-    public Categorie updateCategorie(Long id, Categorie categorie) throws CategorieException {
-        Optional<Categorie> existingCategorie = categorieRepository.findById(id);
+    @Transactional
+    public Categorie updateCategorie(String nonCategorie, Categorie categorie) throws CategorieException {
+        Optional<Categorie> existingCategorie = categorieRepository.findBynonCategorie(nonCategorie);
         if (existingCategorie.isEmpty()) {
-            throw new CategorieException("Categorie avec ID " + id + " n'existe pas.");
+            throw new CategorieException("Categorie avec ID " + nonCategorie + " n'existe pas.");
         }
-        categorie.setId(id);
+        categorie.setNonCategorie(nonCategorie);
         return categorieRepository.save(categorie);
     }
 
 
     @Override
-    public Categorie getCategorieById(Long id) throws CategorieException {
-        return categorieRepository.findById(id)
-                .orElseThrow(() -> new CategorieException("Categorie avec ID " + id + " n'existe pas."));
+    public Categorie getCategorieBynonCategorie(String nonCategorie) throws CategorieException {
+        return categorieRepository.getCategorieBynonCategorie(nonCategorie)
+                .orElseThrow(() -> new CategorieException("Categorie avec ID " + nonCategorie + " n'existe pas."));
     }
 
     @Override

@@ -13,7 +13,7 @@ public interface ProduitService {
 
     public Produit updateProduit(Long id,Produit produit) throws ProduitException;
 
-    public Produit findProduitById(Long id) throws ProduitException;
+    public Produit findProduitByTitre(String titre) throws ProduitException;
 
     public List<Produit> getAllProduits();
 

@@ -1,3 +1,4 @@
+
 package net.springboot.marketplacemed.web;
 
 
@@ -43,10 +44,10 @@ public class CommandeController {
         }
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<?> getCommandeById(@PathVariable Long id) {
+    @GetMapping("/{nomCommande}")
+    public ResponseEntity<?> findCommandeByNom(@PathVariable String nomCommande) {
         try {
-            return ResponseEntity.ok(commandeService.findCommandeById(id));
+            return ResponseEntity.ok(commandeService.findCommandeByNom(nomCommande));
         } catch (CommandeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }

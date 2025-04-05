@@ -35,10 +35,10 @@ public class ProduitController {
     }
 
     // Endpoint pour récupérer un produit par son ID
-    @GetMapping("/{id}")
-    public ResponseEntity<Produit> getProduitById(@PathVariable Long id) {
+    @GetMapping("/{titre}")
+    public ResponseEntity<Produit> findProduitByTitre(@PathVariable String titre) {
         try {
-            Produit produit = produitService.findProduitById(id);
+            Produit produit = produitService.findProduitByTitre(titre);
             return new ResponseEntity<>(produit, HttpStatus.OK);
         } catch (ProduitException e) {
             return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);

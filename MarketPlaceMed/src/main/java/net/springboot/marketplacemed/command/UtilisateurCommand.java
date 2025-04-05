@@ -26,7 +26,4 @@ public class UtilisateurCommand implements Validatable {
         assertRegex(email, EMAIL);
     }
 
-
-
-
 }

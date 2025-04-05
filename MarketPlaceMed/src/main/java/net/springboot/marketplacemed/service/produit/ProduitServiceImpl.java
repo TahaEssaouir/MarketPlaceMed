@@ -70,8 +70,8 @@ public class ProduitServiceImpl implements ProduitService {
     }
 
     @Override
-    public Produit findProduitById(Long id) throws ProduitException {
-        return produitRepository.findById(id).orElseThrow(() -> new ProduitException("Produit introuvable"));
+    public Produit findProduitByTitre(String titre) throws ProduitException {
+        return produitRepository.findProduitByTitre(titre).orElseThrow(() -> new ProduitException("Produit introuvable"));
     }
 
     @Override

@@ -10,11 +10,11 @@ public interface CategorieService {
 
     public Categorie createCategorie(CreateCategorieRequest req);
 
-     public String deleteCategorie(Long id)throws CategorieException;
+     public String deleteCategorie(String nonCategorie)throws CategorieException;
 
-    public Categorie updateCategorie(Long id ,Categorie categorie) throws CategorieException;
+    public Categorie updateCategorie(String nonCategorie ,Categorie categorie) throws CategorieException;
 
-    public Categorie getCategorieById(Long id) throws CategorieException;
+    public Categorie getCategorieBynonCategorie(String nonCategorie) throws CategorieException;
 
     public List<Categorie> getAllCategorie();
 }

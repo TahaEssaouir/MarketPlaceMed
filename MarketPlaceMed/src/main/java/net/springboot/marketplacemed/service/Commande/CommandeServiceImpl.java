@@ -1,3 +1,4 @@
+
 package net.springboot.marketplacemed.service.Commande;
 
 import lombok.AllArgsConstructor;
@@ -49,9 +50,9 @@ public class CommandeServiceImpl implements CommandeService {
     }
 
     @Override
-    public Commande findCommandeById(Long id) throws CommandeException {
-        return commandeRepository.findById(id)
-                .orElseThrow(() -> new CommandeException("Commande avec ID " + id + " n'existe pas."));
+    public Commande findCommandeByNom(String nomCommande) throws CommandeException {
+        return commandeRepository.findCommandeByNom(nomCommande)
+                .orElseThrow(() -> new CommandeException("Commande avec ID " + nomCommande + " n'existe pas."));
     }
 
     @Override
@@ -59,4 +60,3 @@ public class CommandeServiceImpl implements CommandeService {
         return commandeRepository.findAll();
     }
 }
-

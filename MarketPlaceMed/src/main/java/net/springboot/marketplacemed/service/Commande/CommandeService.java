@@ -1,3 +1,4 @@
+
 package net.springboot.marketplacemed.service.Commande;
 
 import net.springboot.marketplacemed.constants.CommandeException;
@@ -14,7 +15,7 @@ public interface CommandeService {
 
     public Commande updateCommande(Long id, Commande commande) throws CommandeException;
 
-    public Commande findCommandeById(Long id) throws CommandeException;
+    public Commande findCommandeByNom(String nomCommande) throws CommandeException;
 
     public List<Commande> getAllCommande();
 
