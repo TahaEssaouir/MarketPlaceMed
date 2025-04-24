@@ -11,4 +11,5 @@ public class CreateProduitRequest {
     private float prix;
     private String quantite;
     private String image;
+    private Long utilisateur;
 }

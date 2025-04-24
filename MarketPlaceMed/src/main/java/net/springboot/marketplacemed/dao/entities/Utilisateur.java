@@ -28,6 +28,8 @@ public class Utilisateur {
     private List<Produit> produits;
 
 
+
+
     public static Utilisateur create(UtilisateurCommand utilisateurCommand) {
         Utilisateur utilisateur = new Utilisateur();
         utilisateur.role = utilisateurCommand.getRole();  // Lier le rôle de UtilisateurCommand à Utilisateur

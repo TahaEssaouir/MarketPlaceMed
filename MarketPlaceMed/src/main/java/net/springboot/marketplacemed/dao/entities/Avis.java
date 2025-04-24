@@ -16,4 +16,9 @@ public class Avis {
     private String note;
     private String commantaire;
     private Date dateAvis;
+
+    @OneToOne
+    @JoinColumn( name = "utilisateurID", nullable = false)
+    private Utilisateur utilisateur;
+
 }
